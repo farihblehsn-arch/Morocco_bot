@@ -3,7 +3,10 @@ import google.generativeai as genai
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
 
-TELEGRAM_TOKEN = "8633368609:AAHfHZOf3dErfpe3EbWL5prVFVlnwDrJd-Q"
+TELEGRAM_TOKEN = You can use this token to access HTTP API:
+8633368609:AAHfHZOf3dErfpe3EbWL5prVFVlnwDrJd-Q
+
+For a description of the Bot API, see this page: https://core.telegram.org/bots/api
 GEMINI_API_KEY = "AIzaSyDRwJtFhoJQ2m-0Kzvqog8E8HYSgwdy_pI"
 
 genai.configure(api_key=GEMINI_API_KEY)
