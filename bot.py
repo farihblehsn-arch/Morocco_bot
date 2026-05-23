@@ -1,10 +1,7 @@
 import asyncio
-import nest_asyncio
 import google.generativeai as genai
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, filters, ContextTypes
-
-nest_asyncio.apply()
 
 TELEGRAM_TOKEN = "8633368609:AAHfHZOf3dErfpe3EbWL5prVFVlnwDrJd-Q"
 GEMINI_API_KEY = "AIzaSyDRwJtFhoJQ2m-0Kzvqog8E8HYSgwdy_pI"
@@ -16,7 +13,7 @@ model = genai.GenerativeModel(
 Suggest detailed day-by-day itineraries based on city, duration, and interests.
 Recommend landmarks, restaurants, souks, and hidden gems.
 Give practical tips: prices, best time to visit, safety tips.
-Always respond in English. Use emojis"""
+Always respond in English. Use emojis 🕌🌴🐪"""
 )
 
 user_chats = {}
@@ -34,15 +31,16 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         response = user_chats[user_id].send_message(update.message.text)
         await update.message.reply_text(response.text)
     except Exception as e:
-        await update.message.reply_text("Error, please try again!")
+        await update.message.reply_text("⚠️ Error, please try again!")
 
 async def reset(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_chats[update.effective_user.id] = model.start_chat(history=[])
-    await update.message.reply_text("🔄 Reset! Tell me where to go in Morocco!")
+    await update.message.reply_text("🔄 Reset! Tell me where to go in Morocco! 🇲🇦")
 
-app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
-app.add_handler(CommandHandler("start", start))
-app.add_handler(CommandHandler("reset", reset))
-app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
-print("Bot running!")
-asyncio.get_event_loop().run_until_complete(app.run_polling())
+if __name__ == "__main__":
+    app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("reset", reset))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    print("🤖 Bot running!")
+    app.run_polling()
